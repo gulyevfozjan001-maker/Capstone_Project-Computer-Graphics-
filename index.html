@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonsuz Şəhər Yolu</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; overflow: hidden; font-family: sans-serif; }
+    canvas { display: block; }
+
+    #ui {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 8px 20px;
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="controls" style="
+  position: fixed;
+  top: 20px; left: 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 20; font-family: sans-serif;">
+
+  <!-- Mouse look toggle -->
+  <button id="btn-look" onclick="toggleLook()" style="
+    padding: 10px 18px; border: none; border-radius: 8px;
+    background: rgba(255,255,255,0.15); color: white;
+    backdrop-filter: blur(8px); cursor: pointer;
+    font-size: 13px; letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.2s;">
+    🖱️ Baxış: OFF
+  </button>
+
+  <!-- Günün hissəsi -->
+  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+    <button onclick="setTimeOfDay('dawn')" style="
+      padding: 8px 12px; border: none; border-radius: 8px;
+      background: rgba(255,160,80,0.3); color: white;
+      backdrop-filter: blur(8px); cursor: pointer;
+      font-size: 12px; border: 1px solid rgba(255,160,80,0.5);">
+      🌅 Sübh
+    </button>
+    <button onclick="setTimeOfDay('day')" style="
+      padding: 8px 12px; border: none; border-radius: 8px;
+      background: rgba(100,180,255,0.3); color: white;
+      backdrop-filter: blur(8px); cursor: pointer;
+      font-size: 12px; border: 1px solid rgba(100,180,255,0.5);">
+      ☀️ Gündüz
+    </button>
+    <button onclick="setTimeOfDay('sunset')" style="
+      padding: 8px 12px; border: none; border-radius: 8px;
+      background: rgba(255,80,30,0.3); color: white;
+      backdrop-filter: blur(8px); cursor: pointer;
+      font-size: 12px; border: 1px solid rgba(255,80,30,0.5);">
+      🌇 Axşamüstü
+    </button>
+    <button onclick="setTimeOfDay('night')" style="
+      padding: 8px 12px; border: none; border-radius: 8px;
+      background: rgba(20,30,80,0.5); color: white;
+      backdrop-filter: blur(8px); cursor: pointer;
+      font-size: 12px; border: 1px solid rgba(60,80,180,0.5);">
+      🌙 Gecə
+    </button>
+  </div>
+</div>
+  <div id="overlay" style="
+  position:fixed; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.7); backdrop-filter:blur(6px);
+  color:white; font-family:sans-serif; cursor:pointer; z-index:10;
+  transition: opacity 0.3s;">
+  <p style="font-size:22px; font-weight:600;">Ətrafı kəşf et</p>
+  <p style="font-size:13px; opacity:0.5; margin-top:8px;">
+    Baxış rejimini aktivləşdirmək üçün klikləyin
+  </p>
+</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
